@@ -17,9 +17,8 @@ const Question = mongoose.model('Question', questionSchema);
 // Auto-add questions if the database is empty
 const seedDB = async () => {
     try {
-        const count = await Question.countDocuments();
-        if(count === 0) {
-            await Question.insertMany([
+        await Question.deleteMany({}); // Clears out the old 2 test questions
+        await Question.insertMany([
                 { q: "A sunflower features spirals extending outward... how many arms are in the next set?", options: ["A) 48", "B) 55", "C) 68", "D) 89"], a: "B) 55", sol: "Fibonacci sequence: 21 + 34 = 55." },
                 { q: "Identify the next number in the sequence: 2, 3, 5, 8, 13, X.", options: ["A) 18", "B) 21", "C) 24", "D) 34"], a: "B) 21", sol: "8 + 13 = 21." },
                 { q: "A nautilus shell grows in a logarithmic spiral closely related to the golden ratio. If the width of one chamber is 1.618 times the previous chamber, and the current chamber is 10 cm wide, what is the approximate width of the next chamber?", options: ["A) 11.618 cm", "B) 16.18 cm", "C) 6.18 cm", "D) 26.18 cm"], a: "B) 16.18 cm", sol: "To find the next term in a geometric progression, multiply the current width by the common ratio: \\(10 \\times 1.618 = 16.18\\text{ cm}\\)." },
@@ -130,9 +129,8 @@ const seedDB = async () => {
                 { q: "Finding the single arithmetic mean between two numbers is mathematically identical to calculating their simple ___.", options: ["A) Product", "B) Average", "C) Ratio", "D) Difference"], a: "B) Average", sol: "The arithmetic mean formula \\((a+b)/2\\) is identically the formula taught for finding the standard statistical average." },
                 { q: "In the geometric sequence 3, 6, 12, 24, the numbers 6 and 12 serve as the ___ between 3 and 24.", options: ["A) Common Ratios", "B) Arithmetic Means", "C) Geometric Means", "D) Limits"], a: "C) Geometric Means", sol: "Because they operate sequentially inside a geometric progression bounded by 3 and 24, they are the geometric means." },
                 { q: "The sum of the numbers in a list divided by the number of terms in that list is called the ___ between two or more numbers.", options: ["A) Geometric Mean", "B) Arithmetic Mean", "C) Common Difference", "D) Mode"], a: "B) Arithmetic Mean", sol: "This is the textbook definition provided in the module for extending the concept of an arithmetic mean to longer lists of numbers." }
-            ]);
-            console.log("Database Seeded Successfully!");
-        }
+           ]);
+        console.log("Database Seeded Successfully!");
     } catch (err) {
         console.error("Error seeding database:", err);
     }
